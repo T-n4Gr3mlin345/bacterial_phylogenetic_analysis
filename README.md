@@ -12,8 +12,7 @@ Software Dependencies:
 Execute the script using:
 `./combine_one.sh`
 
-The script assumes that a working_directory folder exists to store the combined FASTA files and that it contains folders named outlet_*.
-
+The script assumes that the project directory contains folders named outlet_* and that there is a working_directory folder exists to store the combined FASTA files.
 **Rationale and Reflection**
 Bash was selected to automate the preparation and organisation of the bacterial sequence dataset. Given that the original FASTA files were distributed across multiple food outlet directories, manually combining the files would have been time-consuming and could have introduced inconsistencies during data handling.
 
@@ -22,4 +21,12 @@ The `for` loop was used to repeat and loop through each outlet directory, while 
 The awk command was used to modify FASTA headers by appending the corresponding outlet identifier to each sequence header.
 
 # 2. Sequence Distance Analysis and PCoA
-**Objective:**
+**Objective:** Calculate pairwise genetic distances between bacterial sequences and investigate patterns of genetic similarity using PCoA. 
+
+Software Dependencies:
+1. R
+2. ggplot2 - visualization of PCoA result
+3. dplyr - manipulation and organisation of data
+4. treesurgeon - calculate genetic distances and PCoA input preparation
+5. cluster - silhouette analysis to assess clustering
+6. 
