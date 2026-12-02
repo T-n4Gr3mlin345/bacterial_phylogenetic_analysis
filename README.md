@@ -29,4 +29,20 @@ Software Dependencies:
 3. dplyr - manipulation and organisation of data
 4. treesurgeon - calculate genetic distances and PCoA input preparation
 5. cluster - silhouette analysis to assess clustering
-6. 
+
+**Package Installation**
+`if (!require(remotes)) {
+  install.packages("remotes")
+}
+remotes::install_github("evo-palaeo/treesurgeon")
+library(treesurgeon)`
+
+**Rationale and Reflection**
+Both raw genetic distances and distances calculated using the Jukes-Cantor (JC69) substitution model was investigated. JC69 was subsequently selected as a simple substitution model that accounts for multiple substitutions occurring at the same site. It assumes equal nucleotide frequencies and equal substitution rates between nucleotides.
+
+PCoA was performed using `cmdscale()` to represent the genetic distance matrix. Ten principal coordinates were used (k=10) to allow sequence relationships to be investigated across multiple dimensions. K-means clustering was used to group bacterial sequences according to their genetic similarities. The number of clusters producing the highest mean silhouette width was selected as the optimal clustering solution.The final cluster assignments were incorporated into the PCoA dataset and used to visualise the distribution of bacterial sequences across the identified groups. These assignments were subsequently used to guide representative sequence selection for downstream protein identification and phylogenetic analysis.
+
+Cluster centroids were then calculated to identify representative sequences that best reflected the overall distribution of sequences. The centroid represented the mean PCoA coordinate of all sequences assigned to a cluster. Then, the euclidean distances between each sequence and their corresponding centroid was calculated, and the sequence with the smallest distance to the centroid was selected as the representative. This approach was chosen to prioritise centrally positioned sequences, which were assumed to reflect the overall genetic characteristics of the cluster, rather than selecting sequences randomly. 
+
+
+ 
