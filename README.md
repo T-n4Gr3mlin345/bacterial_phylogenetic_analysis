@@ -78,5 +78,23 @@ Given that all BLASTP results had a query coverage of 100%, reference sequences 
 The FASTA amino acid sequences were then manually copied and added to the FASTA file containing the translated representative sequences, and the headers were manually cleaned up and adjusted. This was done manually given the limited number of reference sequences and thus the perceived limited amount of manual effort. 
 
 
+## 5. MAFFT Alignment
+**Objective:** Align the amino acid sequences in preparation for phylogenetic reconstruction.
+
+Software Dependencies:
+1. Mafft
+
+**How to Run**
+Open a Bash terminal and check whether MAFFT is available:
+`mafft --version`
+
+The university's HPC system was used to run MAFFT, as the software was already installed and accessible through environment modules. The appropriate module was loaded using the following command:
+`module avail mafft`
+`module load mafft`
+
+Navigate to the directory containing the input FASTA file and then run MAFFT using the following command:
+`mafft --auto translated.fas > aligned_bacterial_seq.fas`
+
+
 
  
