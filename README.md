@@ -56,8 +56,12 @@ Software Dependencies:
 
 
 **Rationale and Reflection**
-For each nucleotide, both the original forward strand and its reverse complement were examined. This is because protein-coding sequences can occur on either DNA strand, and thus, examining both directions reduces the likelihood of overlooking a potential protein-coding region in the sequence.
+For each nucleotide, both the original forward strand and its reverse complement were examined. This is because protein-coding sequences can occur on either DNA strand, and thus, examining both directions reduces the likelihood of overlooking a potential protein-coding region in the sequence. Each strand was translated in three possible reading frames, which resulted in six reading frames being examined per sequence given that we are examining both directions.
 
+
+Each reading frame was then translated using Biopython's `translate ()` function, with `to_stop = FALSE` being used to keep the STOP codons in the translated sequence. It was decided to keep the STOP codons in because they are then subsequently used to separate the translated sequences into continuous amino acid fragments. Once split at the STOP codons, the longest fragment was then identified in each reading frame using Python's `max ()` function. This is intended to stop the likelihood of selecting a translated sequence containing internal STOP codons.
+
+The selected amino acid sequence was stored as a new SeqRecord object. Finally, all translated sequences were written to translated.fas using `SeqIO.write ()` in FASTA format. This output was then used as the input for subsequent BLASTP searches.
 
 
 ## 4. BLASTP
