@@ -44,5 +44,32 @@ PCoA was performed using `cmdscale()` to represent the genetic distance matrix. 
 
 Cluster centroids were then calculated to identify representative sequences that best reflected the overall distribution of sequences. The centroid represented the mean PCoA coordinate of all sequences assigned to a cluster. Then, the euclidean distances between each sequence and their corresponding centroid was calculated, and the sequence with the smallest distance to the centroid was selected as the representative. This approach was chosen to prioritise centrally positioned sequences, which were assumed to reflect the overall genetic characteristics of the cluster, rather than selecting sequences randomly. 
 
+## 3. Predict ORF and Translate 
+**Objective:** Translate the representative nucleotide sequences into amino acid sequences and identify the corresponding open reading frames (ORFs).
+
+Software Dependencies:
+1. Python
+2. Biopython, with the following modules
+   a. Bio.SeqIO - to read and write FASTA files
+   b. Bio.Seq - to manipulate nucleotide sequences, generate reverse complements and perform translation
+   c. Bio.SeqRecord - to create and store the resulting protein sequences
+
+
+
+
+## 4. BLASTP
+**Objective:** Identify the likely taxonomic identity of the representative bacterial sequences and gather reference sequences for phylogenetic reconstruction.
+
+Software Dependencies:
+1. NCBI BLASTP
+
+**How to Run**
+Enter each of the representative sequences individually, ensuring that the database is set to Non-redundant (nr). The nr database was selected as it provides a broad coverage of protein sequences, whilst reducing duplicates ensuring that the searches are more efficient and easier to interpret.
+
+Given that all BLASTP results had a query coverage of 100%, reference sequences were selected using a percentage identity threshold of ≥85%. Furthermore, to provide taxonomic breadth, one reference sequence was selected based on high sequence similarity, with 100% identity and query coverage. The remaining three reference sequences were another species within the same genus, allowing for the inclusion of species-level variation. However, in the event where limited species were available, reference sequences were selected based on being different strains of the species, and the limited taxonomic and sequence diversity were acknowledged as a limitation of the dataset.
+
+The FASTA amino acid sequences were then manually copied and added to the FASTA file containing the translated representative sequences, and the headers were manually cleaned up and adjusted. This was done manually given the limited number of reference sequences and thus the perceived limited amount of manual effort. 
+
+
 
  
