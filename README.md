@@ -50,10 +50,13 @@ Cluster centroids were then calculated to identify representative sequences that
 Software Dependencies:
 1. Python
 2. Biopython, with the following modules
-   a. Bio.SeqIO - to read and write FASTA files
-   b. Bio.Seq - to manipulate nucleotide sequences, generate reverse complements and perform translation
-   c. Bio.SeqRecord - to create and store the resulting protein sequences
+    - Bio.SeqIO - to read and write FASTA files
+    - Bio.Seq - to manipulate nucleotide sequences, generate reverse complements and perform translation
+    - Bio.SeqRecord - to create and store the resulting protein sequences
 
+
+**Rationale and Reflection**
+For each nucleotide, both the original forward strand and its reverse complement were examined. This is because protein-coding sequences can occur on either DNA strand, and thus, examining both directions reduces the likelihood of overlooking a potential protein-coding region in the sequence.
 
 
 
