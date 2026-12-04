@@ -96,5 +96,28 @@ Navigate to the directory containing the input FASTA file and then run MAFFT usi
 `mafft --auto translated.fas > aligned_bacterial_seq.fas`
 
 
+## 6. Phylogenetic Reconstruction
+**Objective:** Construct a phylogenetic tree to investigate the evolutionary relationships between bacterial sequences.
 
- 
+Software Dependencies:
+1. R
+2. tree surgeon - calculate amino acid distances and Phylogenetic tree input preparation
+
+**Package Installation**
+`if (!require(remotes)) {
+  install.packages("remotes")
+}
+remotes::install_github("evo-palaeo/treesurgeon")
+library(treesurgeon)`
+
+**Rationale and Reflection**
+Amino acid sequences were calculated to quantify the degree of sequence divergence between bacterial taxa, which were then subsequently used to construct a distance-based phylogenetic tree.
+
+The phylogenetic tree was rooted using Anaerolineales bacterium MIQ446149.1 as an outgroup as, based on research by Hug et al. (2016), it sat within the phylum **Chloroflexota** and thus represented a sufficiently distinct bacterial lineage. Furthermore, the selected sequence encodes the beta subunit of DNA-directed RNA polymerase, allowing comparison of homologous protein sequences across the ingroup and outgroup.
+
+Maximum-Likelihood analysis was performed using Whelan and Goldman (WAG) amino acid substitution. Given that WAG is an empirical substitution model which accounts for differences in evolutionary rates of amino acid substitutions, it provides a more biologically informed representation of protein sequence evolution. Therefore, it allowed the evaluation of the likelihood of alternative phylogenetic tree topologies. 
+
+The initial NJ tree was used as the starting topology, which was subsequently optimised using Nearest Neighbour Interchange (NNI) to explore alternative branching arrangements and improve the likelihood of the inferred tree.
+
+Finally, 1000 bootstrap psuedoreplicates were generated to assess the consistency of the inferred clades. Bootstrap support values were subsequently mapped onto the nodes of the rooted tree to indicate the reliability of the branching relationship.
+
